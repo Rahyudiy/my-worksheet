@@ -160,6 +160,59 @@
         }
       }
 
+      /* Header Reveal */
+      #partners .partner-header {
+        opacity: 0;
+        transform: translateY(18px);
+        transition:
+          opacity 0.55s ease-out,
+          transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      #partners.is-visible .partner-header {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Bouncy Elastic Pop-Up untuk Setiap Kartu Mitra */
+      #partners .partner-card {
+        opacity: 0;
+        transform: translateY(32px) scale(0.8) rotate(var(--tilt, -2.5deg));
+        transition:
+          opacity 0.5s ease-out var(--delay, 0ms),
+          transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) var(--delay, 0ms),
+          border-color 0.25s ease,
+          box-shadow 0.25s ease,
+          background-color 0.25s ease;
+        will-change: transform, opacity;
+      }
+
+      #partners.is-visible .partner-card {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotate(0deg);
+      }
+
+      /* Hover State Aktif Setelah Animasi Masuk Selesai */
+      #partners.is-visible .partner-card:hover {
+        transform: translateY(-6px) scale(1.035);
+        transition-delay: 0ms;
+        transition-duration: 0.28s;
+        box-shadow: 0 16px 32px -10px rgba(109, 90, 230, 0.24);
+      }
+
+      .dark #partners.is-visible .partner-card:hover {
+        box-shadow: 0 16px 34px -10px rgba(156, 143, 240, 0.22);
+      }
+
+      /* Aksesibilitas untuk pengguna yang menonaktifkan animasi */
+      @media (prefers-reduced-motion: reduce) {
+        #partners .partner-header,
+        #partners .partner-card {
+          opacity: 1 !important;
+          transform: none !important;
+          transition: none !important;
+        }
+      }
+
       html.dark .glass-nav {
         background: rgba(11, 12, 22, 0.88);
       }
@@ -279,6 +332,26 @@
       .marquee-wrapper:hover .marquee-track,
       .marquee-wrapper:focus-within .marquee-track {
         animation-play-state: paused;
+      }
+
+      /* Efek Kilau Halus & Transisi Glassmorphism pada Tab */
+      #tutorial .tut-pill-btn {
+        position: relative;
+        transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      #tutorial .tut-pill-btn[aria-selected="true"] {
+        background: rgba(255, 255, 255, 0.92);
+        color: #14152b;
+        box-shadow:
+          0 4px 14px -2px rgba(20, 21, 43, 0.08),
+          inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+      }
+      .dark #tutorial .tut-pill-btn[aria-selected="true"] {
+        background: rgba(40, 45, 84, 0.85);
+        color: #ffffff;
+        box-shadow:
+          0 4px 16px -2px rgba(0, 0, 0, 0.35),
+          inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
       }
 
       /* Reveal on Scroll Animation */
@@ -833,234 +906,149 @@
     </section>
 
     <!-- ================= MITRA YANG SUDAH BEKERJA SAMA (MARQUEE KANAN KE KIRI) ================= -->
+    <!-- ================= PARTNERS SECTION ================= -->
     <section
-      id="mitra"
-      class="py-12 sm:py-14 bg-white border-t border-slate-200/80 overflow-hidden reveal"
+      id="partners"
+      class="relative overflow-hidden py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#f8f7fc] dark:bg-[#121429] border-b border-slate-200/80 dark:border-[#272b52] transition-colors duration-300"
     >
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-7 text-center">
-        <h2
-          data-i18n="mitra.title"
-          class="text-lg sm:text-xl font-bold text-[#14152B]"
+      <!-- Soft Ambient Glow -->
+      <div
+        class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[240px] bg-[#6D5AE6]/10 dark:bg-[#6D5AE6]/15 rounded-full blur-3xl"
+      ></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto text-center">
+        <!-- Subtitle -->
+        <p
+          data-i18n="partners_subtitle"
+          style="transition-delay: 40ms"
+          class="partner-header text-[11px] font-bold uppercase tracking-[0.16em] text-[#6D5AE6] dark:text-[#9C8FF0] mb-3"
         >
-          Mitra yang sudah bekerja sama dengan My Worksheet
+          OUR PARTNERS
+        </p>
+
+        <!-- Heading -->
+        <h2
+          data-i18n="partners_title"
+          style="transition-delay: 120ms"
+          class="partner-header text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#14152B] dark:text-white tracking-tight mb-10 sm:mb-12"
+        >
+          We work with the best partners
         </h2>
-      </div>
 
-      <!-- Continuous Right-to-Left Marquee -->
-      <div class="marquee-wrapper relative w-full overflow-hidden py-2">
+        <!-- 2x4 Partner Logo Grid -->
         <div
-          class="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-32 bg-gradient-to-r from-white dark:from-[#151830] to-transparent z-10"
-        ></div>
-        <div
-          class="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-32 bg-gradient-to-l from-white dark:from-[#151830] to-transparent z-10"
-        ></div>
+          class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 max-w-5xl mx-auto"
+        >
+          <!-- 1. Ahrefs -->
+          <div
+            style="--delay: 160ms; --tilt: -3deg"
+            class="partner-card group flex items-center justify-center bg-white dark:bg-[#14152B] border border-slate-200/80 dark:border-[#272b52] rounded-2xl px-6 py-5 min-h-[68px] sm:min-h-[78px] shadow-sm hover:border-[#9C8FF0] dark:hover:border-[#6D5AE6]"
+          >
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/e/e0/Ahrefs_logo.svg"
+              alt="Ahrefs"
+              loading="lazy"
+              class="h-5 sm:h-6 w-auto object-contain dark:brightness-0 dark:invert transition-transform duration-300 group-hover:scale-110"
+            />
+          </div>
 
-        <div class="marquee-track flex items-center gap-6 sm:gap-8">
-          <!-- Track 1 -->
-          <div class="flex items-center gap-6 sm:gap-8 shrink-0">
+          <!-- 2. Microsoft -->
+          <div
+            style="--delay: 235ms; --tilt: 2.5deg"
+            class="partner-card group flex items-center justify-center bg-white dark:bg-[#14152B] border border-slate-200/80 dark:border-[#272b52] rounded-2xl px-6 py-5 min-h-[68px] sm:min-h-[78px] shadow-sm hover:border-[#9C8FF0] dark:hover:border-[#6D5AE6]"
+          >
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/9/96/Microsoft_logo_%282012%29.svg"
+              alt="Microsoft"
+              loading="lazy"
+              class="h-5 sm:h-6 w-auto object-contain dark:brightness-0 dark:invert transition-transform duration-300 group-hover:scale-110"
+            />
+          </div>
+
+          <!-- 3. Help Scout -->
+          <div
+            style="--delay: 310ms; --tilt: -2deg"
+            class="partner-card group flex items-center justify-center bg-white dark:bg-[#14152B] border border-slate-200/80 dark:border-[#272b52] rounded-2xl px-6 py-5 min-h-[68px] sm:min-h-[78px] shadow-sm hover:border-[#9C8FF0] dark:hover:border-[#6D5AE6]"
+          >
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/7/73/Help_Scout_logo.svg"
+              alt="Help Scout"
+              loading="lazy"
+              class="h-5 sm:h-6 w-auto object-contain dark:brightness-0 dark:invert transition-transform duration-300 group-hover:scale-110"
+            />
+          </div>
+
+          <!-- 4. Jotform -->
+          <div
+            style="--delay: 385ms; --tilt: 3deg"
+            class="partner-card group flex items-center justify-center bg-white dark:bg-[#14152B] border border-slate-200/80 dark:border-[#272b52] rounded-2xl px-6 py-5 min-h-[68px] sm:min-h-[78px] shadow-sm hover:border-[#9C8FF0] dark:hover:border-[#6D5AE6]"
+          >
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/0/00/Jotform_logo.svg"
+              alt="Jotform"
+              loading="lazy"
+              class="h-5 sm:h-6 w-auto object-contain dark:brightness-0 dark:invert transition-transform duration-300 group-hover:scale-110"
+            />
+          </div>
+
+          <!-- 5. Amazon -->
+          <div
+            style="--delay: 460ms; --tilt: 2.5deg"
+            class="partner-card group flex items-center justify-center bg-white dark:bg-[#14152B] border border-slate-200/80 dark:border-[#272b52] rounded-2xl px-6 py-5 min-h-[68px] sm:min-h-[78px] shadow-sm hover:border-[#9C8FF0] dark:hover:border-[#6D5AE6]"
+          >
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg"
+              alt="Amazon"
+              loading="lazy"
+              class="h-5 sm:h-6 mt-1 w-auto object-contain dark:brightness-0 dark:invert transition-transform duration-300 group-hover:scale-110"
+            />
+          </div>
+
+          <!-- 6. Notion -->
+          <div
+            style="--delay: 535ms; --tilt: -3deg"
+            class="partner-card group flex items-center justify-center bg-white dark:bg-[#14152B] border border-slate-200/80 dark:border-[#272b52] rounded-2xl px-6 py-5 min-h-[68px] sm:min-h-[78px] shadow-sm hover:border-[#9C8FF0] dark:hover:border-[#6D5AE6]"
+          >
             <div
-              class="h-16 w-48 px-5 rounded-2xl bg-[#f7f5f0] border border-slate-200/80 hover:border-[#6D5AE6] transition-all flex items-center justify-center group"
+              class="flex items-center gap-2 transition-transform duration-300 group-hover:scale-110"
             >
               <img
-                src="assets/mitra-1.webp"
-                alt="Logo Mitra Nusantara Logistik"
-                class="max-h-9 w-auto object-contain grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 dark:brightness-110 transition-all"
-                onerror="
-                  this.onerror = null;
-                  this.src =
-                    'data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22180%22 height=%2244%22 viewBox=%220 0 180 44%22><rect x=%226%22 y=%2210%22 width=%2224%22 height=%2224%22 rx=%226%22 fill=%22%236D5AE6%22/><path d=%22M13 22l4 4 7-8%22 stroke=%22%23fff%22 stroke-width=%222.5%22 fill=%22none%22 stroke-linecap=%22round%22/><text x=%2238%22 y=%2227%22 font-family=%22Poppins,sans-serif%22 font-weight=%22700%22 font-size=%2213%22 fill=%22%236D5AE6%22>NusantaraLog</text></svg>';
-                "
+                src="https://upload.wikimedia.org/wikipedia/commons/e/e9/Notion-logo.svg"
+                alt="Notion"
+                loading="lazy"
+                class="h-5 sm:h-6 w-auto object-contain dark:brightness-0 dark:invert"
               />
-            </div>
-            <div
-              class="h-16 w-48 px-5 rounded-2xl bg-[#f7f5f0] border border-slate-200/80 hover:border-[#6D5AE6] transition-all flex items-center justify-center group"
-            >
-              <img
-                src="assets/mitra-2.webp"
-                alt="Logo Mitra Karya Mandiri"
-                class="max-h-9 w-auto object-contain grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 dark:brightness-110 transition-all"
-                onerror="
-                  this.onerror = null;
-                  this.src =
-                    'data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22180%22 height=%2244%22 viewBox=%220 0 180 44%22><circle cx=%2218%22 cy=%2222%22 r=%2212%22 fill=%22%230EBBA8%22/><circle cx=%2218%22 cy=%2222%22 r=%225%22 fill=%22%23fff%22/><text x=%2238%22 y=%2227%22 font-family=%22Poppins,sans-serif%22 font-weight=%22700%22 font-size=%2213%22 fill=%22%230EBBA8%22>KaryaMandiri</text></svg>';
-                "
-              />
-            </div>
-            <div
-              class="h-16 w-48 px-5 rounded-2xl bg-[#f7f5f0] border border-slate-200/80 hover:border-[#6D5AE6] transition-all flex items-center justify-center group"
-            >
-              <img
-                src="assets/mitra-3.webp"
-                alt="Logo Mitra Sentosa Retail"
-                class="max-h-9 w-auto object-contain grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 dark:brightness-110 transition-all"
-                onerror="
-                  this.onerror = null;
-                  this.src =
-                    'data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22180%22 height=%2244%22 viewBox=%220 0 180 44%22><polygon points=%2218,9 30,33 6,33%22 fill=%22%237C5CFB%22/><text x=%2238%22 y=%2227%22 font-family=%22Poppins,sans-serif%22 font-weight=%22700%22 font-size=%2213%22 fill=%22%237C5CFB%22>SentosaRetail</text></svg>';
-                "
-              />
-            </div>
-            <div
-              class="h-16 w-48 px-5 rounded-2xl bg-[#f7f5f0] border border-slate-200/80 hover:border-[#6D5AE6] transition-all flex items-center justify-center group"
-            >
-              <img
-                src="assets/mitra-4.webp"
-                alt="Logo Mitra Boga Kuliner"
-                class="max-h-9 w-auto object-contain grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 dark:brightness-110 transition-all"
-                onerror="
-                  this.onerror = null;
-                  this.src =
-                    'data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22180%22 height=%2244%22 viewBox=%220 0 180 44%22><rect x=%226%22 y=%2210%22 width=%2224%22 height=%2224%22 rx=%2212%22 fill=%22%236D5AE6%22/><rect x=%2213%22 y=%2217%22 width=%2210%22 height=%2210%22 rx=%222%22 fill=%22%230EBBA8%22/><text x=%2238%22 y=%2227%22 font-family=%22Poppins,sans-serif%22 font-weight=%22700%22 font-size=%2213%22 fill=%22%236D5AE6%22>BogaKuliner</text></svg>';
-                "
-              />
-            </div>
-            <div
-              class="h-16 w-48 px-5 rounded-2xl bg-[#f7f5f0] border border-slate-200/80 hover:border-[#6D5AE6] transition-all flex items-center justify-center group"
-            >
-              <img
-                src="assets/mitra-5.webp"
-                alt="Logo Mitra Prima Manufaktur"
-                class="max-h-9 w-auto object-contain grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 dark:brightness-110 transition-all"
-                onerror="
-                  this.onerror = null;
-                  this.src =
-                    'data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22180%22 height=%2244%22 viewBox=%220 0 180 44%22><rect x=%226%22 y=%2210%22 width=%2224%22 height=%2224%22 rx=%226%22 fill=%22%231f7a4d%22/><circle cx=%2218%22 cy=%2222%22 r=%225%22 fill=%22%23fff%22/><text x=%2238%22 y=%2227%22 font-family=%22Poppins,sans-serif%22 font-weight=%22700%22 font-size=%2213%22 fill=%22%230EBBA8%22>PrimaIndustri</text></svg>';
-                "
-              />
-            </div>
-            <div
-              class="h-16 w-48 px-5 rounded-2xl bg-[#f7f5f0] border border-slate-200/80 hover:border-[#6D5AE6] transition-all flex items-center justify-center group"
-            >
-              <img
-                src="assets/mitra-6.webp"
-                alt="Logo Mitra Artha Konsultan"
-                class="max-h-9 w-auto object-contain grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 dark:brightness-110 transition-all"
-                onerror="
-                  this.onerror = null;
-                  this.src =
-                    'data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22180%22 height=%2244%22 viewBox=%220 0 180 44%22><rect x=%226%22 y=%2210%22 width=%2224%22 height=%2224%22 rx=%226%22 fill=%22%236D5AE6%22/><line x1=%2212%22 y1=%2228%22 x2=%2224%22 y2=%2216%22 stroke=%22%23fff%22 stroke-width=%222.5%22/><text x=%2238%22 y=%2227%22 font-family=%22Poppins,sans-serif%22 font-weight=%22700%22 font-size=%2213%22 fill=%22%237C5CFB%22>ArthaAdvisor</text></svg>';
-                "
-              />
-            </div>
-            <div
-              class="h-16 w-48 px-5 rounded-2xl bg-[#f7f5f0] border border-slate-200/80 hover:border-[#6D5AE6] transition-all flex items-center justify-center group"
-            >
-              <img
-                src="assets/mitra-7.webp"
-                alt="Logo Mitra Sinar Distribusi"
-                class="max-h-9 w-auto object-contain grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 dark:brightness-110 transition-all"
-                onerror="
-                  this.onerror = null;
-                  this.src =
-                    'data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22180%22 height=%2244%22 viewBox=%220 0 180 44%22><circle cx=%2218%22 cy=%2222%22 r=%2212%22 fill=%22%237C5CFB%22/><path d=%22M13 22h10%22 stroke=%22%23fff%22 stroke-width=%222.5%22/><text x=%2238%22 y=%2227%22 font-family=%22Poppins,sans-serif%22 font-weight=%22700%22 font-size=%2213%22 fill=%22%236D5AE6%22>SinarNiaga</text></svg>';
-                "
-              />
+              <span
+                class="font-bold text-sm sm:text-base tracking-tight text-[#14152B] dark:text-white"
+              >
+                Notion
+              </span>
             </div>
           </div>
 
-          <!-- Track 2 (Seamless Duplicate) -->
+          <!-- 7. LinkedIn -->
           <div
-            class="flex items-center gap-6 sm:gap-8 shrink-0"
-            aria-hidden="true"
+            style="--delay: 610ms; --tilt: 2deg"
+            class="partner-card group flex items-center justify-center bg-white dark:bg-[#14152B] border border-slate-200/80 dark:border-[#272b52] rounded-2xl px-6 py-5 min-h-[68px] sm:min-h-[78px] shadow-sm hover:border-[#9C8FF0] dark:hover:border-[#6D5AE6]"
           >
-            <div
-              class="h-16 w-48 px-5 rounded-2xl bg-[#f7f5f0] border border-slate-200/80 hover:border-[#6D5AE6] transition-all flex items-center justify-center group"
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/0/01/LinkedIn_Logo.svg"
+              alt="LinkedIn"
+              loading="lazy"
+              class="h-5 sm:h-6 w-auto object-contain dark:brightness-0 dark:invert transition-transform duration-300 group-hover:scale-110"
+            />
+          </div>
+
+          <!-- 8. Circle -->
+          <div
+            style="--delay: 685ms; --tilt: -2.5deg"
+            class="partner-card group flex items-center justify-center bg-white dark:bg-[#14152B] border border-slate-200/80 dark:border-[#272b52] rounded-2xl px-6 py-5 min-h-[68px] sm:min-h-[78px] shadow-sm hover:border-[#9C8FF0] dark:hover:border-[#6D5AE6]"
+          >
+            <span
+              class="font-extrabold text-lg sm:text-xl tracking-tight text-[#6D5AE6] dark:text-[#9C8FF0] transition-transform duration-300 group-hover:scale-110"
             >
-              <img
-                src="assets/mitra-1.webp"
-                alt=""
-                class="max-h-9 w-auto object-contain grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 dark:brightness-110 transition-all"
-                onerror="
-                  this.onerror = null;
-                  this.src =
-                    'data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22180%22 height=%2244%22 viewBox=%220 0 180 44%22><rect x=%226%22 y=%2210%22 width=%2224%22 height=%2224%22 rx=%226%22 fill=%22%236D5AE6%22/><path d=%22M13 22l4 4 7-8%22 stroke=%22%23fff%22 stroke-width=%222.5%22 fill=%22none%22 stroke-linecap=%22round%22/><text x=%2238%22 y=%2227%22 font-family=%22Poppins,sans-serif%22 font-weight=%22700%22 font-size=%2213%22 fill=%22%236D5AE6%22>NusantaraLog</text></svg>';
-                "
-              />
-            </div>
-            <div
-              class="h-16 w-48 px-5 rounded-2xl bg-[#f7f5f0] border border-slate-200/80 hover:border-[#6D5AE6] transition-all flex items-center justify-center group"
-            >
-              <img
-                src="assets/mitra-2.webp"
-                alt=""
-                class="max-h-9 w-auto object-contain grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 dark:brightness-110 transition-all"
-                onerror="
-                  this.onerror = null;
-                  this.src =
-                    'data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22180%22 height=%2244%22 viewBox=%220 0 180 44%22><circle cx=%2218%22 cy=%2222%22 r=%2212%22 fill=%22%230EBBA8%22/><circle cx=%2218%22 cy=%2222%22 r=%225%22 fill=%22%23fff%22/><text x=%2238%22 y=%2227%22 font-family=%22Poppins,sans-serif%22 font-weight=%22700%22 font-size=%2213%22 fill=%22%230EBBA8%22>KaryaMandiri</text></svg>';
-                "
-              />
-            </div>
-            <div
-              class="h-16 w-48 px-5 rounded-2xl bg-[#f7f5f0] border border-slate-200/80 hover:border-[#6D5AE6] transition-all flex items-center justify-center group"
-            >
-              <img
-                src="assets/mitra-3.webp"
-                alt=""
-                class="max-h-9 w-auto object-contain grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 dark:brightness-110 transition-all"
-                onerror="
-                  this.onerror = null;
-                  this.src =
-                    'data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22180%22 height=%2244%22 viewBox=%220 0 180 44%22><polygon points=%2218,9 30,33 6,33%22 fill=%22%237C5CFB%22/><text x=%2238%22 y=%2227%22 font-family=%22Poppins,sans-serif%22 font-weight=%22700%22 font-size=%2213%22 fill=%22%237C5CFB%22>SentosaRetail</text></svg>';
-                "
-              />
-            </div>
-            <div
-              class="h-16 w-48 px-5 rounded-2xl bg-[#f7f5f0] border border-slate-200/80 hover:border-[#6D5AE6] transition-all flex items-center justify-center group"
-            >
-              <img
-                src="assets/mitra-4.webp"
-                alt=""
-                class="max-h-9 w-auto object-contain grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 dark:brightness-110 transition-all"
-                onerror="
-                  this.onerror = null;
-                  this.src =
-                    'data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22180%22 height=%2244%22 viewBox=%220 0 180 44%22><rect x=%226%22 y=%2210%22 width=%2224%22 height=%2224%22 rx=%2212%22 fill=%22%236D5AE6%22/><rect x=%2213%22 y=%2217%22 width=%2210%22 height=%2210%22 rx=%222%22 fill=%22%230EBBA8%22/><text x=%2238%22 y=%2227%22 font-family=%22Poppins,sans-serif%22 font-weight=%22700%22 font-size=%2213%22 fill=%22%236D5AE6%22>BogaKuliner</text></svg>';
-                "
-              />
-            </div>
-            <div
-              class="h-16 w-48 px-5 rounded-2xl bg-[#f7f5f0] border border-slate-200/80 hover:border-[#6D5AE6] transition-all flex items-center justify-center group"
-            >
-              <img
-                src="assets/mitra-5.webp"
-                alt=""
-                class="max-h-9 w-auto object-contain grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 dark:brightness-110 transition-all"
-                onerror="
-                  this.onerror = null;
-                  this.src =
-                    'data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22180%22 height=%2244%22 viewBox=%220 0 180 44%22><rect x=%226%22 y=%2210%22 width=%2224%22 height=%2224%22 rx=%226%22 fill=%22%231f7a4d%22/><circle cx=%2218%22 cy=%2222%22 r=%225%22 fill=%22%23fff%22/><text x=%2238%22 y=%2227%22 font-family=%22Poppins,sans-serif%22 font-weight=%22700%22 font-size=%2213%22 fill=%22%230EBBA8%22>PrimaIndustri</text></svg>';
-                "
-              />
-            </div>
-            <div
-              class="h-16 w-48 px-5 rounded-2xl bg-[#f7f5f0] border border-slate-200/80 hover:border-[#6D5AE6] transition-all flex items-center justify-center group"
-            >
-              <img
-                src="assets/mitra-6.webp"
-                alt=""
-                class="max-h-9 w-auto object-contain grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 dark:brightness-110 transition-all"
-                onerror="
-                  this.onerror = null;
-                  this.src =
-                    'data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22180%22 height=%2244%22 viewBox=%220 0 180 44%22><rect x=%226%22 y=%2210%22 width=%2224%22 height=%2224%22 rx=%226%22 fill=%22%236D5AE6%22/><line x1=%2212%22 y1=%2228%22 x2=%2224%22 y2=%2216%22 stroke=%22%23fff%22 stroke-width=%222.5%22/><text x=%2238%22 y=%2227%22 font-family=%22Poppins,sans-serif%22 font-weight=%22700%22 font-size=%2213%22 fill=%22%237C5CFB%22>ArthaAdvisor</text></svg>';
-                "
-              />
-            </div>
-            <div
-              class="h-16 w-48 px-5 rounded-2xl bg-[#f7f5f0] border border-slate-200/80 hover:border-[#6D5AE6] transition-all flex items-center justify-center group"
-            >
-              <img
-                src="assets/mitra-7.webp"
-                alt=""
-                class="max-h-9 w-auto object-contain grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 dark:brightness-110 transition-all"
-                onerror="
-                  this.onerror = null;
-                  this.src =
-                    'data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22180%22 height=%2244%22 viewBox=%220 0 180 44%22><circle cx=%2218%22 cy=%2222%22 r=%2212%22 fill=%22%237C5CFB%22/><path d=%22M13 22h10%22 stroke=%22%23fff%22 stroke-width=%222.5%22/><text x=%2238%22 y=%2227%22 font-family=%22Poppins,sans-serif%22 font-weight=%22700%22 font-size=%2213%22 fill=%22%236D5AE6%22>SinarNiaga</text></svg>';
-                "
-              />
-            </div>
+              Circle
+            </span>
           </div>
         </div>
       </div>
@@ -1219,72 +1207,30 @@
             </div>
           </div>
 
-          <!-- Right Trial Balance Verification Card -->
-          <div
-            class="lg:col-span-7 bg-[#14152B] dark:bg-[#191c38] dark:border dark:border-[#2e3463] p-6 sm:p-10 rounded-3xl text-white relative overflow-hidden shadow-2xl"
-          >
+          <!-- Right Trial Balance Vector Illustration -->
+          <div class="lg:col-span-7 relative flex items-center justify-center">
+            <!-- Ambient Decorative Glow -->
             <div
-              class="absolute top-0 right-0 w-96 h-96 bg-[#6D5AE6]/20 rounded-full blur-3xl pointer-events-none"
+              class="absolute inset-0 bg-gradient-to-tr from-[#6D5AE6]/20 via-[#9C8FF0]/15 to-[#0EBBA8]/15 rounded-full blur-3xl transform scale-90 pointer-events-none"
             ></div>
 
-            <div class="relative z-10 space-y-6">
-              <div
-                class="flex items-center justify-between border-b border-slate-800 pb-4"
-              >
-                <span
-                  data-i18n="s1.cardHeader"
-                  class="text-xs font-semibold text-[#9C8FF0] tracking-wider"
-                  >VERIFIKASI KESEIMBANGAN OTOMATIS</span
-                >
-              </div>
+            <!-- Floating Verification Pill -->
 
-              <div
-                class="bg-slate-900/90 rounded-2xl p-5 border border-slate-800 space-y-3 text-xs tabular-nums"
-              >
-                <div
-                  class="flex justify-between text-slate-400 font-bold border-b border-slate-800 pb-2"
-                >
-                  <span data-i18n="s1.tbTitle"
-                    >NERACA SALDO &middot; MARET 2026</span
-                  >
-                  <span data-i18n="s1.tbAmount">JUMLAH (IDR)</span>
-                </div>
-                <div class="flex justify-between text-slate-300">
-                  <span data-i18n="s1.tbCash">Kas</span>
-                  <span>45.200.000</span>
-                </div>
-                <div class="flex justify-between text-slate-300">
-                  <span data-i18n="s1.tbAr">Piutang Usaha</span>
-                  <span>18.750.000</span>
-                </div>
-                <div class="flex justify-between text-slate-300">
-                  <span data-i18n="s1.tbInv">Persediaan</span>
-                  <span>51.500.000</span>
-                </div>
-                <div class="flex justify-between text-slate-300">
-                  <span data-i18n="s1.tbEq">Peralatan</span>
-                  <span>12.000.000</span>
-                </div>
-                <div
-                  class="flex justify-between pt-3 border-t border-slate-700 text-sm font-bold text-[#0EBBA8]"
-                >
-                  <span class="flex items-center gap-2">
-                    <span class="w-2.5 h-2.5 rounded-full bg-[#0EBBA8]"></span>
-                    TOTAL BALANCE
-                  </span>
-                  <span>127.450.000 = 127.450.000</span>
-                </div>
-              </div>
-
-              <div
-                class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#1f7a4d]/20 border border-[#1f7a4d]/40 text-[#0EBBA8] text-xs font-semibold"
-              >
-                <i class="ri-checkbox-circle-line text-base"></i>
-                <span data-i18n="s1.cardFooter"
-                  >Jurnal cocok &bull; My Worksheet menyeimbangkannya secara
-                  otomatis.</span
-                >
-              </div>
+            <!-- Vector Container -->
+            <div
+              class="relative z-10 w-full max-w-2xl mx-auto flex items-center justify-center"
+            >
+              <img
+                src="./assets/vector-tutup-buku.png"
+                alt="Ilustrasi Tutup Buku Otomatis dan Neraca Saldo Seimbang"
+                loading="lazy"
+                class="w-full h-auto max-h-[460px] object-contain rounded-3xl drop-shadow-2xl transition-transform duration-500 hover:scale-[1.015]"
+                onerror="
+                  this.onerror = null;
+                  this.src =
+                    'data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 640 460%22 fill=%22none%22%3E%3Crect width=%22640%22 height=%22460%22 rx=%2228%22 fill=%22%23f8f7fc%22/%3E%3Crect x=%2240%22 y=%2236%22 width=%22560%22 height=%22388%22 rx=%2222%22 fill=%22%23ffffff%22 stroke=%22%23e2dcf7%22 stroke-width=%222%22/%3E%3Crect x=%2268%22 y=%2264%22 width=%22180%22 height=%2212%22 rx=%226%22 fill=%22%236D5AE6%22/%3E%3Crect x=%2268%22 y=%2286%22 width=%22120%22 height=%228%22 rx=%224%22 fill=%22%23cbd5e1%22/%3E%3Crect x=%22452%22 y=%2262%22 width=%22120%22 height=%2228%22 rx=%2214%22 fill=%22%23dcfce7%22/%3E%3Ctext x=%22512%22 y=%2280%22 font-family=%22sans-serif%22 font-size=%2211%22 font-weight=%22700%22 fill=%22%231f7a4d%22 text-anchor=%22middle%22%3ESEIMBANG%3C/text%3E%3Cg fill=%22%23f8fafc%22 stroke=%22%23e2e8f0%22%3E%3Crect x=%2268%22 y=%22120%22 width=%22504%22 height=%2246%22 rx=%2212%22/%3E%3Crect x=%2268%22 y=%22176%22 width=%22504%22 height=%2246%22 rx=%2212%22/%3E%3Crect x=%2268%22 y=%22232%22 width=%22504%22 height=%2246%22 rx=%2212%22/%3E%3C/g%3E%3Ccircle cx=%2294%22 cy=%22143%22 r=%2210%22 fill=%22%236D5AE6%22 fill-opacity=%220.15%22/%3E%3Ccircle cx=%2294%22 cy=%22199%22 r=%2210%22 fill=%22%230EBBA8%22 fill-opacity=%220.15%22/%3E%3Ccircle cx=%2294%22 cy=%22255%22 r=%2210%22 fill=%22%237C5CFB%22 fill-opacity=%220.15%22/%3E%3Crect x=%22116%22 y=%22138%22 width=%22140%22 height=%2210%22 rx=%225%22 fill=%22%2314152B%22/%3E%3Crect x=%22116%22 y=%22194%22 width=%22165%22 height=%2210%22 rx=%225%22 fill=%22%2314152B%22/%3E%3Crect x=%22116%22 y=%22250%22 width=%22125%22 height=%2210%22 rx=%225%22 fill=%22%2314152B%22/%3E%3Crect x=%22440%22 y=%22138%22 width=%22110%22 height=%2210%22 rx=%225%22 fill=%22%236D5AE6%22/%3E%3Crect x=%22455%22 y=%22194%22 width=%2295%22 height=%2210%22 rx=%225%22 fill=%22%230EBBA8%22/%3E%3Crect x=%22448%22 y=%22250%22 width=%22102%22 height=%2210%22 rx=%225%22 fill=%22%237C5CFB%22/%3E%3Crect x=%2268%22 y=%22304%22 width=%22504%22 height=%2286%22 rx=%2216%22 fill=%22%2314152B%22/%3E%3Ctext x=%2294%22 y=%22340%22 font-family=%22sans-serif%22 font-size=%2212%22 font-weight=%22600%22 fill=%22%2394a3b8%22%3ETotal Debit &amp; Kredit%3C/text%3E%3Ctext x=%2294%22 y=%22368%22 font-family=%22sans-serif%22 font-size=%2220%22 font-weight=%22800%22 fill=%22%23ffffff%22%3ERp 0 Selisih%3C/text%3E%3Crect x=%22442%22 y=%22328%22 width=%22106%22 height=%2236%22 rx=%2218%22 fill=%22%230EBBA8%22/%3E%3Ctext x=%22495%22 y=%22350%22 font-family=%22sans-serif%22 font-size=%2212%22 font-weight=%22700%22 fill=%22%23ffffff%22 text-anchor=%22middle%22%3ETervalidasi%3C/text%3E%3C/svg%3E';
+                "
+              />
             </div>
           </div>
         </div>
@@ -1422,65 +1368,50 @@
             </div>
           </div>
 
-          <!-- Right 3D Stacked Financial Cards Visual -->
-          <div
-            class="lg:col-span-6 bg-gradient-to-tr from-[#6D5AE6] via-[#7C5CFB] to-[#9C8FF0] p-8 sm:p-12 rounded-3xl text-white shadow-xl relative min-h-[420px] flex items-center justify-center"
-          >
-            <div class="relative w-full max-w-sm space-y-4">
-              <div
-                class="bg-white/95 dark:bg-[#151830]/95 backdrop-blur text-[#14152B] p-5 rounded-2xl shadow-2xl border border-white/40 dark:border-slate-700 transform -rotate-2 hover:rotate-0 transition-transform"
+          <!-- Right Stacked Financial Reports Vector Illustration -->
+          <div class="lg:col-span-6 relative flex items-center justify-center">
+            <!-- Ambient Decorative Glow -->
+            <div
+              class="absolute inset-0 bg-gradient-to-bl from-[#0EBBA8]/20 via-[#6D5AE6]/15 to-[#9C8FF0]/20 rounded-full blur-3xl transform scale-90 pointer-events-none"
+            ></div>
+
+            <!-- Floating Status Pill -->
+            <div
+              class="hidden sm:flex absolute -bottom-3 left-2 lg:left-4 z-20 bg-white/95 dark:bg-[#1a1b35]/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-xl border border-slate-100 dark:border-slate-800 items-center gap-3"
+            >
+              <span
+                class="w-8 h-8 rounded-xl bg-[#6D5AE6] text-white flex items-center justify-center text-sm font-bold shadow-md shadow-[#6D5AE6]/25"
               >
-                <div class="flex justify-between items-center mb-2">
-                  <span
-                    data-i18n="s2.cardTopT"
-                    class="text-xs font-extrabold text-[#6D5AE6]"
-                    >Laporan Keuangan</span
-                  >
-                  <span
-                    class="text-[10px] bg-[#1f7a4d]/15 text-[#1f7a4d] dark:text-[#0EBBA8] font-bold px-2 py-0.5 rounded flex items-center gap-1"
-                    ><i class="ri-check-line"></i> BALANCE</span
-                  >
-                </div>
-                <p data-i18n="s2.cardTopD" class="text-[11px] text-[#6b6f7d]">
+                <i class="ri-stack-line"></i>
+              </span>
+              <div>
+                <p
+                  data-i18n="s2.cardTopT"
+                  class="text-xs font-bold text-[#14152B] dark:text-white"
+                >
+                  Laporan Keuangan
+                </p>
+                <p data-i18n="s2.cardTopD" class="text-[10px] text-[#6b6f7d]">
                   Laba Rugi, Neraca &amp; Arus Kas Real-time
                 </p>
               </div>
+            </div>
 
-              <div
-                class="bg-white/85 dark:bg-[#151830]/85 backdrop-blur text-[#14152B] p-5 rounded-2xl shadow-xl border border-white/30 dark:border-slate-700 transform translate-x-4 hover:translate-x-0 transition-transform"
-              >
-                <div class="flex justify-between items-center mb-2">
-                  <span
-                    data-i18n="s2.cardMidT"
-                    class="text-xs font-bold text-[#14152B]"
-                    >Buku Besar &amp; Neraca Saldo</span
-                  >
-                  <span class="text-[10px] text-slate-500 font-semibold"
-                    >COA #101 - #509</span
-                  >
-                </div>
-                <p data-i18n="s2.cardMidD" class="text-[11px] text-[#6b6f7d]">
-                  Mutasi otomatis dari setiap jurnal transaksi
-                </p>
-              </div>
-
-              <div
-                class="bg-white/75 dark:bg-[#151830]/75 backdrop-blur text-[#14152B] p-5 rounded-2xl shadow-lg border border-white/20 dark:border-slate-700 transform rotate-2 hover:rotate-0 transition-transform"
-              >
-                <div class="flex justify-between items-center mb-2">
-                  <span
-                    data-i18n="s2.cardBotT"
-                    class="text-xs font-bold text-[#14152B]"
-                    >Transaksi &amp; Nota Masuk</span
-                  >
-                  <span class="text-[10px] text-[#6D5AE6] font-bold"
-                    >1x Input</span
-                  >
-                </div>
-                <p data-i18n="s2.cardBotD" class="text-[11px] text-[#6b6f7d]">
-                  Validasi keseimbangan sejak saat dicatat
-                </p>
-              </div>
+            <!-- Vector Container -->
+            <div
+              class="relative z-10 w-full max-w-xl mx-auto flex items-center justify-center"
+            >
+              <img
+                src="./assets/vector-laporan-siap.png"
+                alt="Ilustrasi Susunan Laporan Keuangan Otomatis My Worksheet"
+                loading="lazy"
+                class="w-full h-auto max-h-[480px] object-contain rounded-3xl drop-shadow-2xl transition-transform duration-500 hover:scale-[1.015]"
+                onerror="
+                  this.onerror = null;
+                  this.src =
+                    'data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 480%22 fill=%22none%22%3E%3Crect width=%22600%22 height=%22480%22 rx=%2228%22 fill=%22%23f3f0fc%22/%3E%3Crect x=%2286%22 y=%2246%22 width=%22428%22 height=%22112%22 rx=%2220%22 fill=%22%23ffffff%22 stroke=%22%236D5AE6%22 stroke-width=%222%22/%3E%3Ccircle cx=%22130%22 cy=%22102%22 r=%2220%22 fill=%22%236D5AE6%22 fill-opacity=%220.14%22/%3E%3Crect x=%22166%22 y=%2286%22 width=%22170%22 height=%2212%22 rx=%226%22 fill=%22%2314152B%22/%3E%3Crect x=%22166%22 y=%22108%22 width=%22230%22 height=%229%22 rx=%224.5%22 fill=%22%236b6f7d%22/%3E%3Crect x=%22426%22 y=%2288%22 width=%2264%22 height=%2226%22 rx=%2213%22 fill=%22%236D5AE6%22/%3E%3Cpath d=%22M300 158V184%22 stroke=%22%236D5AE6%22 stroke-width=%222.5%22 stroke-dasharray=%224 4%22/%3E%3Crect x=%2268%22 y=%22184%22 width=%22464%22 height=%22112%22 rx=%2220%22 fill=%22%23ffffff%22 stroke=%22%230EBBA8%22 stroke-width=%222%22/%3E%3Ccircle cx=%22114%22 cy=%22240%22 r=%2220%22 fill=%22%230EBBA8%22 fill-opacity=%220.14%22/%3E%3Crect x=%22150%22 y=%22224%22 width=%22190%22 height=%2212%22 rx=%226%22 fill=%22%2314152B%22/%3E%3Crect x=%22150%22 y=%22246%22 width=%22245%22 height=%229%22 rx=%224.5%22 fill=%22%236b6f7d%22/%3E%3Crect x=%22436%22 y=%22226%22 width=%2272%22 height=%2226%22 rx=%2213%22 fill=%22%230EBBA8%22/%3E%3Cpath d=%22M300 296V322%22 stroke=%22%230EBBA8%22 stroke-width=%222.5%22 stroke-dasharray=%224 4%22/%3E%3Crect x=%2248%22 y=%22322%22 width=%22504%22 height=%22116%22 rx=%2222%22 fill=%22%2314152B%22/%3E%3Ccircle cx=%2296%22 cy=%22380%22 r=%2222%22 fill=%22%237C5CFB%22/%3E%3Crect x=%22136%22 y=%22364%22 width=%22210%22 height=%2213%22 rx=%226.5%22 fill=%22%23ffffff%22/%3E%3Crect x=%22136%22 y=%22388%22 width=%22270%22 height=%229%22 rx=%224.5%22 fill=%22%2394a3b8%22/%3E%3Crect x=%22444%22 y=%22366%22 width=%2284%22 height=%2228%22 rx=%2214%22 fill=%22%237C5CFB%22/%3E%3C/svg%3E';
+                "
+              />
             </div>
           </div>
         </div>
@@ -1952,122 +1883,167 @@
     <!-- ================= VIDEO TUTORIAL (ROUNDED MINIMALIST AUTOPLAY) ================= -->
     <section
       id="tutorial"
-      class="py-20 lg:py-28 bg-white border-b border-slate-200 reveal"
+      class="relative overflow-hidden py-24 lg:py-32 bg-[#fbfbfe] dark:bg-[#121429] border-b border-slate-200/80 dark:border-[#272b52] transition-colors duration-300 reveal"
     >
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <!-- Minimalist Centered Header & Segmented Tab Switcher -->
-        <div class="text-center max-w-2xl mx-auto mb-8 space-y-5">
+      <!-- Ambient Gradient Orbs untuk Refraksi Efek Kaca -->
+      <div
+        class="pointer-events-none absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[680px] h-[360px] bg-gradient-to-tr from-[#6D5AE6]/15 via-[#9C8FF0]/12 to-[#0EBBA8]/15 dark:from-[#6D5AE6]/20 dark:via-[#7C5CFB]/15 dark:to-[#0EBBA8]/15 rounded-full blur-3xl"
+      ></div>
+
+      <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Minimalist Centered Header & Frosted Segmented Switcher -->
+        <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12 space-y-6">
           <h2
             data-i18n="tut.title"
-            class="text-3xl sm:text-4xl font-extrabold text-[#14152B] tracking-tight leading-tight"
+            class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#14152B] dark:text-white tracking-tight leading-[1.15]"
           >
             Lihat cara kerja My Worksheet.
           </h2>
 
-          <!-- Segmented Pill Tabs -->
+          <!-- Frosted Glass Segmented Dock -->
           <div
-            class="inline-flex items-center bg-slate-100 dark:bg-[#1b1f3b] p-1.5 rounded-2xl border border-slate-200/80 dark:border-slate-700/70 shadow-sm flex-wrap justify-center gap-1"
+            class="inline-flex items-center p-1.5 rounded-2xl bg-white/60 dark:bg-[#191c38]/65 backdrop-blur-xl border border-white/80 dark:border-white/10 shadow-[0_8px_30px_rgba(20,21,43,0.05)] flex-wrap justify-center gap-1"
             role="tablist"
             aria-label="Tutorial Penggunaan"
           >
             <button
               type="button"
               data-tut-idx="0"
+              data-tut-start="0"
               role="tab"
               aria-selected="true"
-              class="tut-pill-btn px-4 py-2 rounded-xl text-xs font-bold bg-white dark:bg-[#282d54] text-[#14152B] shadow-sm transition-all flex items-center gap-1.5 cursor-pointer"
+              class="tut-pill-btn px-4 py-2 rounded-xl text-xs font-bold text-[#14152B] dark:text-white flex items-center gap-2 cursor-pointer"
             >
-              <i class="ri-bar-chart-grouped-line text-[#6D5AE6]"></i>
+              <i class="ri-bar-chart-grouped-line text-sm text-[#6D5AE6]"></i>
               <span data-i18n="tut.tab1">Setup</span>
             </button>
+
             <button
               type="button"
               data-tut-idx="1"
+              data-tut-start="35"
               role="tab"
               aria-selected="false"
-              class="tut-pill-btn px-4 py-2 rounded-xl text-xs font-semibold text-[#6b6f7d] hover:text-[#14152B] transition-all flex items-center gap-1.5 cursor-pointer"
+              class="tut-pill-btn px-4 py-2 rounded-xl text-xs font-semibold text-[#6b6f7d] dark:text-slate-400 hover:text-[#14152B] dark:hover:text-white flex items-center gap-2 cursor-pointer"
             >
-              <i class="ri-file-list-3-line text-[#7C5CFB]"></i>
+              <i class="ri-file-list-3-line text-sm text-[#7C5CFB]"></i>
               <span data-i18n="tut.tab2">Transaksi</span>
             </button>
+
             <button
               type="button"
               data-tut-idx="2"
+              data-tut-start="75"
               role="tab"
               aria-selected="false"
-              class="tut-pill-btn px-4 py-2 rounded-xl text-xs font-semibold text-[#6b6f7d] hover:text-[#14152B] transition-all flex items-center gap-1.5 cursor-pointer"
+              class="tut-pill-btn px-4 py-2 rounded-xl text-xs font-semibold text-[#6b6f7d] dark:text-slate-400 hover:text-[#14152B] dark:hover:text-white flex items-center gap-2 cursor-pointer"
             >
-              <i class="ri-pie-chart-2-line text-[#0EBBA8]"></i>
+              <i class="ri-pie-chart-2-line text-sm text-[#0EBBA8]"></i>
               <span data-i18n="tut.tab3">Laporan</span>
             </button>
+
             <button
               type="button"
               data-tut-idx="3"
+              data-tut-start="115"
               role="tab"
               aria-selected="false"
-              class="tut-pill-btn px-4 py-2 rounded-xl text-xs font-semibold text-[#6b6f7d] hover:text-[#14152B] transition-all flex items-center gap-1.5 cursor-pointer"
+              class="tut-pill-btn px-4 py-2 rounded-xl text-xs font-semibold text-[#6b6f7d] dark:text-slate-400 hover:text-[#14152B] dark:hover:text-white flex items-center gap-2 cursor-pointer"
             >
-              <i class="ri-sparkling-2-line text-[#6D5AE6]"></i>
+              <i class="ri-sparkling-2-line text-sm text-[#6D5AE6]"></i>
               <span data-i18n="tut.tab4">AI Chat</span>
             </button>
           </div>
         </div>
 
-        <!-- Rounded Minimalist Autoplay Video Frame -->
+        <!-- Double-Bezel Glassmorphism Video Frame -->
         <div
-          class="relative w-full aspect-[16/9] min-h-[320px] sm:min-h-[440px] lg:min-h-[520px] rounded-[28px] sm:rounded-[36px] overflow-hidden shadow-2xl border border-slate-200/90 dark:border-slate-700/80 bg-[#14152B] group"
+          class="relative p-2 sm:p-3.5 rounded-[28px] sm:rounded-[38px] bg-white/55 dark:bg-white/[0.04] backdrop-blur-2xl border border-white/80 dark:border-white/10 shadow-[0_28px_70px_-15px_rgba(20,21,43,0.14)] dark:shadow-[0_28px_70px_-15px_rgba(0,0,0,0.55)] transition-all duration-500"
         >
-          <video
-            id="tutorial-video-player"
-            class="w-full h-full object-cover"
-            poster="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1600&q=80"
-            autoplay
-            muted
-            loop
-            playsinline
-            preload="auto"
-            crossorigin="anonymous"
-          >
-            <source
-              id="tutorial-video-source"
-              src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"
-              type="video/mp4"
-            />
-          </video>
-
-          <!-- Subtle Bottom Vignette -->
+          <!-- Inner Video Viewport -->
           <div
-            class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#14152B]/65 via-[#14152B]/20 to-transparent pointer-events-none"
-          ></div>
-
-          <!-- Bottom-Right Minimal Audio & Play/Pause Controls -->
-          <div
-            class="absolute bottom-4 right-4 sm:bottom-6 sm:right-6 z-10 flex items-center gap-2"
+            class="relative w-full aspect-video rounded-[20px] sm:rounded-[28px] overflow-hidden bg-[#14152B] ring-1 ring-black/5 dark:ring-white/10 group"
           >
-            <button
-              id="tutorial-mute-btn"
-              type="button"
-              aria-label="Suara Video"
-              class="px-3.5 py-2 rounded-full bg-white/90 dark:bg-[#151830]/90 hover:bg-white text-[#14152B] backdrop-blur-md shadow-lg border border-white/60 dark:border-slate-700 text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer min-h-[38px]"
-            >
-              <i
-                id="tutorial-mute-icon"
-                class="ri-volume-mute-line text-sm text-[#6D5AE6]"
-              ></i>
-              <span id="tutorial-mute-label" data-i18n="tut.unmute">Suara</span>
-            </button>
+            <iframe
+              id="tutorial-yt-iframe"
+              class="absolute inset-0 w-full h-full"
+              src="https://www.youtube.com/embed/m8PT8kdml0Q?rel=0&playsinline=1"
+              title="Tutorial My Worksheet"
+              frameborder="0"
+              allow="
+                accelerometer;
+                autoplay;
+                clipboard-write;
+                encrypted-media;
+                gyroscope;
+                picture-in-picture;
+                web-share;
+              "
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            ></iframe>
 
-            <button
-              id="tutorial-playpause-btn"
-              type="button"
-              aria-label="Putar atau Jeda Video"
-              class="w-9 h-9 rounded-full bg-white/90 dark:bg-[#151830]/90 hover:bg-white text-[#14152B] backdrop-blur-md shadow-lg border border-white/60 dark:border-slate-700 flex items-center justify-center transition-all cursor-pointer"
+            <!-- Peringatan Otomatis Jika Dibuka Tanpa Localhost (file://) -->
+            <div
+              id="tutorial-file-warning"
+              class="hidden absolute inset-0 z-20 flex-col items-center justify-center p-6 text-center bg-[#14152B]/90 backdrop-blur-xl text-white"
             >
-              <i
-                id="tutorial-playpause-icon"
-                class="ri-pause-line text-base"
-              ></i>
-            </button>
+              <p class="text-sm sm:text-base font-bold mb-1.5">
+                Pemutar video memerlukan server lokal (HTTP/HTTPS)
+              </p>
+              <p class="text-xs text-slate-300 max-w-md mb-4">
+                YouTube memblokir embed pada protokol
+                <code class="text-[#9C8FF0]">file://</code> (Error 153).
+                Jalankan halaman melalui
+                <code class="text-[#0EBBA8]">http://localhost</code> atau Live
+                Server.
+              </p>
+              <a
+                href="https://www.youtube.com/watch?v=m8PT8kdml0Q"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-4 py-2 rounded-full bg-[#6D5AE6] hover:bg-[#7C5CFB] text-xs font-semibold text-white transition-all"
+              >
+                Buka di YouTube
+              </a>
+            </div>
+
+            <!-- Subtle Bottom Vignette (Non-blocking) -->
+            <div
+              class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#14152B]/55 via-[#14152B]/15 to-transparent pointer-events-none opacity-80 group-hover:opacity-100 transition-opacity duration-300"
+            ></div>
+
+            <!-- Floating Glass Audio & Play/Pause Controls -->
+            <div
+              class="absolute bottom-3.5 right-3.5 sm:bottom-5 sm:right-5 z-10 flex items-center gap-2 pointer-events-auto"
+            >
+              <button
+                id="tutorial-mute-btn"
+                type="button"
+                aria-label="Suara Video"
+                class="px-3.5 py-2 rounded-full bg-white/75 dark:bg-[#14152B]/75 hover:bg-white/95 dark:hover:bg-[#14152B]/95 text-[#14152B] dark:text-white backdrop-blur-xl shadow-[0_8px_24px_rgba(0,0,0,0.18)] border border-white/70 dark:border-white/15 text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer min-h-[38px]"
+              >
+                <i
+                  id="tutorial-mute-icon"
+                  class="ri-volume-mute-line text-sm text-[#6D5AE6] dark:text-[#9C8FF0]"
+                ></i>
+                <span id="tutorial-mute-label" data-i18n="tut.unmute"
+                  >Suara</span
+                >
+              </button>
+
+              <button
+                id="tutorial-playpause-btn"
+                type="button"
+                aria-label="Putar atau Jeda Video"
+                class="w-9 h-9 rounded-full bg-white/75 dark:bg-[#14152B]/75 hover:bg-white/95 dark:hover:bg-[#14152B]/95 text-[#14152B] dark:text-white backdrop-blur-xl shadow-[0_8px_24px_rgba(0,0,0,0.18)] border border-white/70 dark:border-white/15 flex items-center justify-center transition-all cursor-pointer"
+              >
+                <i
+                  id="tutorial-playpause-icon"
+                  class="ri-play-fill text-base"
+                ></i>
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -3322,6 +3298,117 @@
             );
           }
         };
+
+        (() => {
+          const iframe = document.getElementById("tutorial-yt-iframe");
+          const fileWarning = document.getElementById("tutorial-file-warning");
+          const pills = document.querySelectorAll("#tutorial .tut-pill-btn");
+          const muteBtn = document.getElementById("tutorial-mute-btn");
+          const muteIcon = document.getElementById("tutorial-mute-icon");
+          const playPauseBtn = document.getElementById(
+            "tutorial-playpause-btn",
+          );
+          const playPauseIcon = document.getElementById(
+            "tutorial-playpause-icon",
+          );
+
+          const isHttp = window.location.protocol.startsWith("http");
+
+          if (!isHttp && fileWarning) {
+            fileWarning.classList.remove("hidden");
+            fileWarning.classList.add("flex");
+          } else if (iframe && isHttp) {
+            const origin = encodeURIComponent(window.location.origin);
+            iframe.src = `https://www.youtube.com/embed/m8PT8kdml0Q?enablejsapi=1&origin=${origin}&rel=0&playsinline=1`;
+          }
+
+          let isMuted = true;
+          let isPlaying = false;
+
+          const sendYTCommand = (func, args = []) => {
+            if (!iframe || !iframe.contentWindow) return;
+            iframe.contentWindow.postMessage(
+              JSON.stringify({ event: "command", func, args }),
+              "*",
+            );
+          };
+
+          pills.forEach((btn) => {
+            btn.addEventListener("click", () => {
+              pills.forEach((p) => {
+                p.setAttribute("aria-selected", "false");
+                p.classList.remove(
+                  "font-bold",
+                  "text-[#14152B]",
+                  "dark:text-white",
+                );
+                p.classList.add(
+                  "font-semibold",
+                  "text-[#6b6f7d]",
+                  "dark:text-slate-400",
+                );
+              });
+
+              btn.setAttribute("aria-selected", "true");
+              btn.classList.remove(
+                "font-semibold",
+                "text-[#6b6f7d]",
+                "dark:text-slate-400",
+              );
+              btn.classList.add(
+                "font-bold",
+                "text-[#14152B]",
+                "dark:text-white",
+              );
+
+              const startSec = Number(btn.dataset.tutStart || 0);
+              sendYTCommand("seekTo", [startSec, true]);
+              sendYTCommand("playVideo");
+              isPlaying = true;
+              if (playPauseIcon)
+                playPauseIcon.className = "ri-pause-line text-base";
+            });
+          });
+
+          muteBtn?.addEventListener("click", () => {
+            isMuted = !isMuted;
+            sendYTCommand(isMuted ? "mute" : "unMute");
+            if (muteIcon) {
+              muteIcon.className = isMuted
+                ? "ri-volume-mute-line text-sm text-[#6D5AE6] dark:text-[#9C8FF0]"
+                : "ri-volume-up-line text-sm text-[#0EBBA8]";
+            }
+          });
+
+          playPauseBtn?.addEventListener("click", () => {
+            isPlaying = !isPlaying;
+            sendYTCommand(isPlaying ? "playVideo" : "pauseVideo");
+            if (playPauseIcon) {
+              playPauseIcon.className = isPlaying
+                ? "ri-pause-line text-base"
+                : "ri-play-fill text-base";
+            }
+          });
+        })();
+
+        (() => {
+          const partnerSection = document.getElementById("partners");
+          if (!partnerSection) return;
+
+          const observer = new IntersectionObserver(
+            (entries, obs) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add("is-visible");
+                  obs.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.22 },
+          );
+
+          observer.observe(partnerSection);
+        })();
 
         const syncNavbarScrollState = () => {
           if (!navbar || !navbarShell || !navbarInner || !navbarRow) return;
