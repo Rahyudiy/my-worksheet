@@ -120,6 +120,18 @@
         -webkit-backdrop-filter: blur(16px);
       }
 
+      #structured-flow [data-parallax] {
+        will-change: transform;
+        transform: translate3d(0, 0, 0);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        #structured-flow [data-parallax] {
+          transform: none !important;
+          will-change: auto;
+        }
+      }
+
       @keyframes waGlow {
         0%,
         100% {
@@ -1238,44 +1250,160 @@
     </section>
 
     <!-- ================= 5. SECTION 2: A STRUCTURED FLOW ================= -->
+    <!-- ================= 5. SECTION 2: A STRUCTURED FLOW (DARK WAVE & GLASS THEME) ================= -->
     <section
-      class="py-20 lg:py-28 bg-[#f7f5f0] border-b border-slate-200 reveal"
+      id="structured-flow"
+      class="relative overflow-hidden pt-28 pb-24 lg:pt-36 lg:pb-32 bg-gradient-to-br from-[#152B59] via-[#1D3B78] to-[#283987] text-white border-b border-white/10"
     >
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <!-- Left Flow Steps -->
-          <div class="lg:col-span-6 space-y-6">
+      <!-- Top Organic Wave Transition Bridge (Menyatu Halus dari Section Putih di Atasnya) -->
+      <div
+        class="pointer-events-none absolute top-0 inset-x-0 z-20 overflow-hidden leading-none"
+      >
+        <svg
+          class="relative block w-full h-[54px] sm:h-[84px] lg:h-[110px]"
+          viewBox="0 0 1440 110"
+          preserveAspectRatio="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <!-- Lapisan Gelombang Transparan Belakang -->
+          <path
+            d="M0,0 L1440,0 L1440,58 C1180,108 880,12 560,64 C320,102 140,78 0,42 Z"
+            fill="#ffffff"
+            fill-opacity="0.12"
+          />
+          <!-- Lapisan Pemotong Utama dari Section Sebelumnya -->
+          <path
+            d="M0,0 L1440,0 L1440,34 C1140,94 820,4 480,56 C250,90 110,64 0,28 Z"
+            class="fill-white dark:fill-[#121429]"
+          />
+        </svg>
+      </div>
+
+      <!-- Decorative Background Waves & Multi-Depth Parallax Layers -->
+      <div class="pointer-events-none absolute inset-0 overflow-hidden">
+        <!-- Layer 1: Ambient Purple & Cyan Radial Glows (Gerak Lambat / Dalam) -->
+        <div
+          data-parallax="0.14"
+          class="absolute -top-24 right-1/4 w-[540px] h-[540px] bg-[#6D5AE6]/35 rounded-full blur-3xl"
+        ></div>
+        <div
+          data-parallax="-0.12"
+          class="absolute bottom-0 left-1/3 w-[460px] h-[340px] bg-[#3B82F6]/25 rounded-full blur-3xl"
+        ></div>
+
+        <!-- Layer 2: Organic SVG Waves (Gerak Sedang) -->
+        <svg
+          data-parallax="0.08"
+          class="absolute -inset-y-12 inset-x-0 w-full h-[calc(100%+6rem)]"
+          viewBox="0 0 1440 760"
+          fill="none"
+          preserveAspectRatio="xMidYMid slice"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <defs>
+            <linearGradient
+              id="s2LeftWave"
+              x1="0%"
+              y1="30%"
+              x2="100%"
+              y2="100%"
+            >
+              <stop offset="0%" stop-color="#3558A8" stop-opacity="0.72" />
+              <stop offset="100%" stop-color="#243F82" stop-opacity="0.2" />
+            </linearGradient>
+            <linearGradient
+              id="s2RightWave"
+              x1="20%"
+              y1="100%"
+              x2="100%"
+              y2="0%"
+            >
+              <stop offset="0%" stop-color="#32469E" stop-opacity="0.45" />
+              <stop offset="60%" stop-color="#5349C7" stop-opacity="0.78" />
+              <stop offset="100%" stop-color="#6D5AE6" stop-opacity="0.9" />
+            </linearGradient>
+          </defs>
+
+          <!-- Left Smooth Hill Wave -->
+          <path
+            d="M-80 430 C 110 340, 290 490, 440 760 L -80 760 Z"
+            fill="url(#s2LeftWave)"
+          />
+
+          <!-- Right Sweeping Diagonal Wave -->
+          <path
+            d="M 960 760 C 1120 560, 1260 220, 1520 60 L 1520 760 Z"
+            fill="url(#s2RightWave)"
+          />
+        </svg>
+
+        <!-- Layer 3: Pastel Corner Accents (Gerak Lebih Cepat untuk Kedalaman Foreground) -->
+        <div
+          data-parallax="-0.18"
+          class="absolute -bottom-16 -left-12 w-52 h-52 rounded-full bg-[#F5CE65]"
+        ></div>
+        <div
+          data-parallax="-0.11"
+          class="absolute -bottom-24 left-12 w-48 h-48 rounded-full bg-[#8BE0C4]/90"
+        ></div>
+
+        <div
+          data-parallax="-0.11"
+          class="absolute -bottom-24 right-12 w-48 h-48 rounded-full bg-[#8BE0C4]/90"
+        ></div>
+        <div
+          data-parallax="-0.18"
+          class="absolute -bottom-16 -right-12 w-52 h-52 rounded-full bg-[#F5CE65]"
+        ></div>
+      </div>
+
+      <!-- Main Content Container -->
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div
+          class="relative grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center"
+        >
+          <!-- Subtle Center Hairline Divider (Desktop) -->
+          <div
+            class="hidden lg:block absolute left-1/2 top-4 bottom-4 w-px bg-gradient-to-b from-transparent via-white/20 to-transparent"
+          ></div>
+
+          <!-- Left Flow Steps (Parallax Masuk Halus) -->
+          <div data-parallax="0.04" class="lg:col-span-6 space-y-6">
+            <!-- Eyebrow Label -->
+
             <h2
               data-i18n="s2.title"
-              class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#14152B] tracking-tight leading-tight"
+              class="text-3xl sm:text-4xl lg:text-[44px] font-extrabold text-white tracking-tight leading-[1.15]"
             >
               Satu kali catat, semua laporan ikut tersusun.
             </h2>
+
             <p
               data-i18n="s2.desc"
-              class="text-sm sm:text-base text-[#6b6f7d] leading-relaxed"
+              class="text-sm sm:text-base text-blue-100/85 leading-relaxed"
             >
               Setiap transaksi melewati alur yang sama pada setiap periode. Anda
               cukup mencatatnya satu kali, kemudian seluruh laporan di atasnya
               tersusun secara otomatis.
             </p>
 
+            <!-- Frosted Dark Glass Step Cards -->
             <div class="space-y-3 pt-2">
               <div
-                class="p-4 rounded-xl bg-white border border-slate-200/90 shadow-sm flex items-start gap-3"
+                class="p-4 rounded-2xl bg-white/[0.08] hover:bg-white/[0.13] backdrop-blur-md border border-white/15 transition-all duration-300 flex items-start gap-3.5"
               >
                 <span
-                  class="w-6 h-6 rounded-full bg-[#6D5AE6] text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5"
+                  class="w-6 h-6 rounded-full bg-[#F5CE65] text-[#152B59] flex items-center justify-center font-extrabold text-xs shrink-0 mt-0.5 shadow-sm"
                   >1</span
                 >
                 <div>
                   <h4
                     data-i18n="s2.step1T"
-                    class="text-xs font-bold text-[#14152B]"
+                    class="text-xs font-bold text-white"
                   >
                     Transaksi dan nota masuk
                   </h4>
-                  <p data-i18n="s2.step1D" class="text-[11px] text-[#6b6f7d]">
+                  <p data-i18n="s2.step1D" class="text-[11px] text-blue-100/80">
                     Penjualan, pengeluaran, atau faktur dicatat melalui aplikasi
                     maupun chat AI Employee.
                   </p>
@@ -1283,20 +1411,20 @@
               </div>
 
               <div
-                class="p-4 rounded-xl bg-white border border-slate-200/90 shadow-sm flex items-start gap-3"
+                class="p-4 rounded-2xl bg-white/[0.08] hover:bg-white/[0.13] backdrop-blur-md border border-white/15 transition-all duration-300 flex items-start gap-3.5"
               >
                 <span
-                  class="w-6 h-6 rounded-full bg-[#7C5CFB] text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5"
+                  class="w-6 h-6 rounded-full bg-[#F5CE65] text-[#152B59] flex items-center justify-center font-extrabold text-xs shrink-0 mt-0.5 shadow-sm"
                   >2</span
                 >
                 <div>
                   <h4
                     data-i18n="s2.step2T"
-                    class="text-xs font-bold text-[#14152B]"
+                    class="text-xs font-bold text-white"
                   >
                     Jurnal umum tersusun secara otomatis
                   </h4>
-                  <p data-i18n="s2.step2D" class="text-[11px] text-[#6b6f7d]">
+                  <p data-i18n="s2.step2D" class="text-[11px] text-blue-100/80">
                     Sistem membentuk pasangan debit dan kredit yang langsung
                     seimbang.
                   </p>
@@ -1304,20 +1432,20 @@
               </div>
 
               <div
-                class="p-4 rounded-xl bg-white border border-slate-200/90 shadow-sm flex items-start gap-3"
+                class="p-4 rounded-2xl bg-white/[0.08] hover:bg-white/[0.13] backdrop-blur-md border border-white/15 transition-all duration-300 flex items-start gap-3.5"
               >
                 <span
-                  class="w-6 h-6 rounded-full bg-[#0EBBA8] text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5"
+                  class="w-6 h-6 rounded-full bg-[#F5CE65] text-[#152B59] flex items-center justify-center font-extrabold text-xs shrink-0 mt-0.5 shadow-sm"
                   >3</span
                 >
                 <div>
                   <h4
                     data-i18n="s2.step3T"
-                    class="text-xs font-bold text-[#14152B]"
+                    class="text-xs font-bold text-white"
                   >
                     Buku besar terisi per akun
                   </h4>
-                  <p data-i18n="s2.step3D" class="text-[11px] text-[#6b6f7d]">
+                  <p data-i18n="s2.step3D" class="text-[11px] text-blue-100/80">
                     Saldo berjalan tiap akun diperbarui tanpa perlu pemindahan
                     manual.
                   </p>
@@ -1325,20 +1453,20 @@
               </div>
 
               <div
-                class="p-4 rounded-xl bg-white border border-slate-200/90 shadow-sm flex items-start gap-3"
+                class="p-4 rounded-2xl bg-white/[0.08] hover:bg-white/[0.13] backdrop-blur-md border border-white/15 transition-all duration-300 flex items-start gap-3.5"
               >
                 <span
-                  class="w-6 h-6 rounded-full bg-[#1f7a4d] text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5"
+                  class="w-6 h-6 rounded-full bg-[#F5CE65] text-[#152B59] flex items-center justify-center font-extrabold text-xs shrink-0 mt-0.5 shadow-sm"
                   >4</span
                 >
                 <div>
                   <h4
                     data-i18n="s2.step4T"
-                    class="text-xs font-bold text-[#14152B]"
+                    class="text-xs font-bold text-white"
                   >
                     Neraca saldo diverifikasi keseimbangannya
                   </h4>
-                  <p data-i18n="s2.step4D" class="text-[11px] text-[#6b6f7d]">
+                  <p data-i18n="s2.step4D" class="text-[11px] text-blue-100/80">
                     Pemeriksaan otomatis memastikan total debit selalu sama
                     dengan total kredit.
                   </p>
@@ -1346,20 +1474,20 @@
               </div>
 
               <div
-                class="p-4 rounded-xl bg-white border border-slate-200/90 shadow-sm flex items-start gap-3"
+                class="p-4 rounded-2xl bg-white/[0.08] hover:bg-white/[0.13] backdrop-blur-md border border-white/15 transition-all duration-300 flex items-start gap-3.5"
               >
                 <span
-                  class="w-6 h-6 rounded-full bg-[#14152B] dark:bg-[#6D5AE6] text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5"
+                  class="w-6 h-6 rounded-full bg-[#F5CE65] text-[#152B59] flex items-center justify-center font-extrabold text-xs shrink-0 mt-0.5 shadow-sm"
                   >5</span
                 >
                 <div>
                   <h4
                     data-i18n="s2.step5T"
-                    class="text-xs font-bold text-[#14152B]"
+                    class="text-xs font-bold text-white"
                   >
                     Laporan keuangan siap digunakan
                   </h4>
-                  <p data-i18n="s2.step5D" class="text-[11px] text-[#6b6f7d]">
+                  <p data-i18n="s2.step5D" class="text-[11px] text-blue-100/80">
                     Laba rugi, neraca, dan arus kas siap dibaca maupun diekspor
                     kapan saja.
                   </p>
@@ -1368,48 +1496,38 @@
             </div>
           </div>
 
-          <!-- Right Stacked Financial Reports Vector Illustration -->
+          <!-- Right Stacked Financial Reports Vector Illustration (Counter-Parallax) -->
           <div class="lg:col-span-6 relative flex items-center justify-center">
-            <!-- Ambient Decorative Glow -->
+            <!-- Soft Violet & White Backlight -->
             <div
-              class="absolute inset-0 bg-gradient-to-bl from-[#0EBBA8]/20 via-[#6D5AE6]/15 to-[#9C8FF0]/20 rounded-full blur-3xl transform scale-90 pointer-events-none"
+              data-parallax="0.1"
+              class="absolute inset-0 bg-gradient-to-tr from-[#6D5AE6]/35 via-white/10 to-[#38BDF8]/25 rounded-full blur-3xl transform scale-90 pointer-events-none"
             ></div>
 
-            <!-- Floating Status Pill -->
+            <!-- Floating Crisp White Status Pill (Top-Right - Mengambang Lebih Cepat) -->
+
+            <!-- Floating Purple Chart Badge -->
             <div
-              class="hidden sm:flex absolute -bottom-3 left-2 lg:left-4 z-20 bg-white/95 dark:bg-[#1a1b35]/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-xl border border-slate-100 dark:border-slate-800 items-center gap-3"
+              data-parallax="-0.13"
+              class="hidden sm:flex absolute right-4 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full bg-gradient-to-br from-[#9C8FF0] to-[#6D5AE6] text-white items-center justify-center shadow-[0_12px_28px_rgba(109,90,230,0.55)] border border-white/30"
             >
-              <span
-                class="w-8 h-8 rounded-xl bg-[#6D5AE6] text-white flex items-center justify-center text-sm font-bold shadow-md shadow-[#6D5AE6]/25"
-              >
-                <i class="ri-stack-line"></i>
-              </span>
-              <div>
-                <p
-                  data-i18n="s2.cardTopT"
-                  class="text-xs font-bold text-[#14152B] dark:text-white"
-                >
-                  Laporan Keuangan
-                </p>
-                <p data-i18n="s2.cardTopD" class="text-[10px] text-[#6b6f7d]">
-                  Laba Rugi, Neraca &amp; Arus Kas Real-time
-                </p>
-              </div>
+              <i class="ri-bar-chart-fill text-lg"></i>
             </div>
 
             <!-- Vector Container -->
             <div
+              data-parallax="-0.05"
               class="relative z-10 w-full max-w-xl mx-auto flex items-center justify-center"
             >
               <img
                 src="./assets/vector-laporan-siap.png"
                 alt="Ilustrasi Susunan Laporan Keuangan Otomatis My Worksheet"
                 loading="lazy"
-                class="w-full h-auto max-h-[480px] object-contain rounded-3xl drop-shadow-2xl transition-transform duration-500 hover:scale-[1.015]"
+                class="w-full h-auto max-h-[480px] object-contain rounded-3xl drop-shadow-[0_24px_48px_rgba(10,18,45,0.45)] transition-transform duration-500 hover:scale-[1.02]"
                 onerror="
                   this.onerror = null;
                   this.src =
-                    'data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 480%22 fill=%22none%22%3E%3Crect width=%22600%22 height=%22480%22 rx=%2228%22 fill=%22%23f3f0fc%22/%3E%3Crect x=%2286%22 y=%2246%22 width=%22428%22 height=%22112%22 rx=%2220%22 fill=%22%23ffffff%22 stroke=%22%236D5AE6%22 stroke-width=%222%22/%3E%3Ccircle cx=%22130%22 cy=%22102%22 r=%2220%22 fill=%22%236D5AE6%22 fill-opacity=%220.14%22/%3E%3Crect x=%22166%22 y=%2286%22 width=%22170%22 height=%2212%22 rx=%226%22 fill=%22%2314152B%22/%3E%3Crect x=%22166%22 y=%22108%22 width=%22230%22 height=%229%22 rx=%224.5%22 fill=%22%236b6f7d%22/%3E%3Crect x=%22426%22 y=%2288%22 width=%2264%22 height=%2226%22 rx=%2213%22 fill=%22%236D5AE6%22/%3E%3Cpath d=%22M300 158V184%22 stroke=%22%236D5AE6%22 stroke-width=%222.5%22 stroke-dasharray=%224 4%22/%3E%3Crect x=%2268%22 y=%22184%22 width=%22464%22 height=%22112%22 rx=%2220%22 fill=%22%23ffffff%22 stroke=%22%230EBBA8%22 stroke-width=%222%22/%3E%3Ccircle cx=%22114%22 cy=%22240%22 r=%2220%22 fill=%22%230EBBA8%22 fill-opacity=%220.14%22/%3E%3Crect x=%22150%22 y=%22224%22 width=%22190%22 height=%2212%22 rx=%226%22 fill=%22%2314152B%22/%3E%3Crect x=%22150%22 y=%22246%22 width=%22245%22 height=%229%22 rx=%224.5%22 fill=%22%236b6f7d%22/%3E%3Crect x=%22436%22 y=%22226%22 width=%2272%22 height=%2226%22 rx=%2213%22 fill=%22%230EBBA8%22/%3E%3Cpath d=%22M300 296V322%22 stroke=%22%230EBBA8%22 stroke-width=%222.5%22 stroke-dasharray=%224 4%22/%3E%3Crect x=%2248%22 y=%22322%22 width=%22504%22 height=%22116%22 rx=%2222%22 fill=%22%2314152B%22/%3E%3Ccircle cx=%2296%22 cy=%22380%22 r=%2222%22 fill=%22%237C5CFB%22/%3E%3Crect x=%22136%22 y=%22364%22 width=%22210%22 height=%2213%22 rx=%226.5%22 fill=%22%23ffffff%22/%3E%3Crect x=%22136%22 y=%22388%22 width=%22270%22 height=%229%22 rx=%224.5%22 fill=%22%2394a3b8%22/%3E%3Crect x=%22444%22 y=%22366%22 width=%2284%22 height=%2228%22 rx=%2214%22 fill=%22%237C5CFB%22/%3E%3C/svg%3E';
+                    'data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 480%22 fill=%22none%22%3E%3Crect x=%2286%22 y=%2246%22 width=%22428%22 height=%22112%22 rx=%2220%22 fill=%22%23ffffff%22/%3E%3Ccircle cx=%22130%22 cy=%22102%22 r=%2220%22 fill=%22%236D5AE6%22 fill-opacity=%220.14%22/%3E%3Crect x=%22166%22 y=%2286%22 width=%22170%22 height=%2212%22 rx=%226%22 fill=%22%2314152B%22/%3E%3Crect x=%22166%22 y=%22108%22 width=%22230%22 height=%229%22 rx=%224.5%22 fill=%22%236b6f7d%22/%3E%3Crect x=%22426%22 y=%2288%22 width=%2264%22 height=%2226%22 rx=%2213%22 fill=%22%236D5AE6%22/%3E%3Cpath d=%22M300 158V184%22 stroke=%22%23ffffff%22 stroke-opacity=%220.5%22 stroke-width=%222.5%22 stroke-dasharray=%224 4%22/%3E%3Crect x=%2268%22 y=%22184%22 width=%22464%22 height=%22112%22 rx=%2220%22 fill=%22%23ffffff%22/%3E%3Ccircle cx=%22114%22 cy=%22240%22 r=%2220%22 fill=%22%230EBBA8%22 fill-opacity=%220.14%22/%3E%3Crect x=%22150%22 y=%22224%22 width=%22190%22 height=%2212%22 rx=%226%22 fill=%22%2314152B%22/%3E%3Crect x=%22150%22 y=%22246%22 width=%22245%22 height=%229%22 rx=%224.5%22 fill=%22%236b6f7d%22/%3E%3Crect x=%22436%22 y=%22226%22 width=%2272%22 height=%2226%22 rx=%2213%22 fill=%22%230EBBA8%22/%3E%3Cpath d=%22M300 296V322%22 stroke=%22%23ffffff%22 stroke-opacity=%220.5%22 stroke-width=%222.5%22 stroke-dasharray=%224 4%22/%3E%3Crect x=%2248%22 y=%22322%22 width=%22504%22 height=%22116%22 rx=%2222%22 fill=%22%23ffffff%22/%3E%3Ccircle cx=%2296%22 cy=%22380%22 r=%2222%22 fill=%22%237C5CFB%22 fill-opacity=%220.16%22/%3E%3Crect x=%22136%22 y=%22364%22 width=%22210%22 height=%2213%22 rx=%226.5%22 fill=%22%2314152B%22/%3E%3Crect x=%22136%22 y=%22388%22 width=%22270%22 height=%229%22 rx=%224.5%22 fill=%22%236b6f7d%22/%3E%3Crect x=%22444%22 y=%22366%22 width=%2284%22 height=%2228%22 rx=%2214%22 fill=%22%237C5CFB%22/%3E%3C/svg%3E';
                 "
               />
             </div>
@@ -3298,6 +3416,59 @@
             );
           }
         };
+
+        (() => {
+          const section = document.getElementById("structured-flow");
+          if (!section) return;
+
+          const prefersReducedMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)",
+          ).matches;
+          if (prefersReducedMotion) return;
+
+          const layers = Array.from(
+            section.querySelectorAll("[data-parallax]"),
+          ).map((el) => ({
+            el,
+            speed: parseFloat(el.dataset.parallax || "0"),
+            currentY: 0,
+            targetY: 0,
+          }));
+
+          const updateTargets = () => {
+            const rect = section.getBoundingClientRect();
+            const viewH =
+              window.innerHeight || document.documentElement.clientHeight;
+
+            // Aktif mulai sebelum section masuk viewport (buffer 1.25x tinggi layar)
+            if (rect.top < viewH * 1.25 && rect.bottom > -viewH * 0.25) {
+              const sectionCenter = rect.top + rect.height * 0.5;
+              const viewportCenter = viewH * 0.5;
+              const delta = sectionCenter - viewportCenter;
+
+              layers.forEach((layer) => {
+                layer.targetY = delta * layer.speed;
+              });
+            }
+          };
+
+          const animate = () => {
+            layers.forEach((layer) => {
+              // Lerp (linear interpolation) untuk pergerakan halus seperti pegas teredam
+              layer.currentY += (layer.targetY - layer.currentY) * 0.085;
+              if (Math.abs(layer.targetY - layer.currentY) > 0.05) {
+                layer.el.style.transform = `translate3d(0, ${layer.currentY.toFixed(2)}px, 0)`;
+              }
+            });
+            requestAnimationFrame(animate);
+          };
+
+          window.addEventListener("scroll", updateTargets, { passive: true });
+          window.addEventListener("resize", updateTargets, { passive: true });
+
+          updateTargets();
+          requestAnimationFrame(animate);
+        })();
 
         (() => {
           const iframe = document.getElementById("tutorial-yt-iframe");
