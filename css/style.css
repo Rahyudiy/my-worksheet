@@ -1,0 +1,384 @@
+:root {
+  --primary: #6d5ae6;
+  --primary-dark: #14152b;
+  --primary-light: #9c8ff0;
+  --secondary: #7c5cfb;
+  --accent-teal: #0ebba8;
+  --positive: #1f7a4d;
+  --negative: #a63a2e;
+  --bg-primary: #ffffff;
+  --bg-secondary: #f7f5f0;
+  --bg-tint: #f8f7fc;
+  --surface: #ffffff;
+  --surface-elevated: #f3f0fc;
+  --surface-subtle: #f8fafc;
+  --ink: #14152b;
+  --text-secondary: #6b6f7d;
+  --text-tertiary: #696977;
+  --border-color: rgba(226, 232, 240, 0.85);
+  --border-subtle: #f1f5f9;
+  --nav-h: 5rem;
+}
+
+html.dark {
+  color-scheme: dark;
+  --bg-primary: #0b0c16;
+  --bg-secondary: #111326;
+  --bg-tint: #0e1020;
+  --surface: #151830;
+  --surface-elevated: #1c203f;
+  --surface-subtle: #1a1d38;
+  --ink: #f8fafc;
+  --text-secondary: #a6adc8;
+  --text-tertiary: #8d95b5;
+  --border-color: rgba(56, 62, 107, 0.75);
+  --border-subtle: #202446;
+}
+
+html {
+  scroll-padding-top: var(--nav-h);
+}
+
+body {
+  font-family: "Poppins", "Noto Sans SC", "Noto Sans JP", "Noto Sans Arabic", sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--ink);
+  overflow-x: hidden;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+/* Glassmorphism Navbar */
+.glass-nav {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+#structured-flow [data-parallax] {
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #structured-flow [data-parallax] {
+    transform: none !important;
+    will-change: auto;
+  }
+}
+
+@keyframes waGlow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 0 rgba(37, 211, 102, 0.55),
+      0 10px 26px -4px rgba(37, 211, 102, 0.6);
+  }
+  50% {
+    box-shadow:
+      0 0 24px 8px rgba(37, 211, 102, 0.42),
+      0 14px 32px -4px rgba(37, 211, 102, 0.78);
+  }
+}
+
+@keyframes waRingPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+.wa-float-btn {
+  animation: waGlow 2.6s ease-in-out infinite;
+}
+
+.wa-float-ring {
+  animation: waRingPulse 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wa-float-btn,
+  .wa-float-ring {
+    animation: none !important;
+  }
+}
+
+/* Header Reveal */
+#partners .partner-header {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.55s ease-out,
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+#partners.is-visible .partner-header {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Bouncy Elastic Pop-Up untuk Setiap Kartu Mitra */
+#partners .partner-card {
+  opacity: 0;
+  transform: translateY(32px) scale(0.8) rotate(var(--tilt, -2.5deg));
+  transition:
+    opacity 0.5s ease-out var(--delay, 0ms),
+    transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) var(--delay, 0ms),
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.25s ease;
+  will-change: transform, opacity;
+}
+
+#partners.is-visible .partner-card {
+  opacity: 1;
+  transform: translateY(0) scale(1) rotate(0deg);
+}
+
+/* Hover State Aktif Setelah Animasi Masuk Selesai */
+#partners.is-visible .partner-card:hover {
+  transform: translateY(-6px) scale(1.035);
+  transition-delay: 0ms;
+  transition-duration: 0.28s;
+  box-shadow: 0 16px 32px -10px rgba(109, 90, 230, 0.24);
+}
+
+.dark #partners.is-visible .partner-card:hover {
+  box-shadow: 0 16px 34px -10px rgba(156, 143, 240, 0.22);
+}
+
+/* Aksesibilitas untuk pengguna yang menonaktifkan animasi */
+@media (prefers-reduced-motion: reduce) {
+  #partners .partner-header,
+  #partners .partner-card {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+html.dark .glass-nav {
+  background: rgba(11, 12, 22, 0.88);
+}
+
+.glass-nav-floating {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+html.dark .glass-nav-floating {
+  background: rgba(21, 24, 48, 0.9);
+}
+
+/* Synchronized Dark Mode Surface & Text Overrides */
+html.dark .bg-white {
+  background-color: var(--surface);
+  color: var(--ink);
+}
+
+html.dark .bg-\[\#f7f5f0\] {
+  background-color: var(--bg-secondary);
+}
+
+html.dark .bg-\[\#f8f7fc\] {
+  background-color: var(--bg-tint);
+}
+
+html.dark .bg-\[\#f3f0fc\] {
+  background-color: var(--surface-elevated);
+}
+
+html.dark .bg-\[\#f4f2fa\] {
+  background-color: #191c36;
+}
+
+html.dark .bg-slate-50 {
+  background-color: var(--surface-subtle);
+}
+
+html.dark .bg-slate-100 {
+  background-color: #1e2242;
+}
+
+html.dark .hover\:bg-slate-50:hover,
+html.dark .hover\:bg-slate-100:hover,
+html.dark .hover\:bg-slate-200:hover {
+  background-color: #262b52;
+}
+
+html.dark .text-\[\#14152B\] {
+  color: var(--ink);
+}
+
+html.dark .text-\[\#6b6f7d\] {
+  color: var(--text-secondary);
+}
+
+html.dark .text-\[\#696977\] {
+  color: var(--text-tertiary);
+}
+
+html.dark .text-slate-700,
+html.dark .text-slate-600 {
+  color: #cbd5e1;
+}
+
+html.dark .text-slate-500,
+html.dark .text-slate-400 {
+  color: #94a3b8;
+}
+
+html.dark .border-slate-100 {
+  border-color: var(--border-subtle);
+}
+
+html.dark .border-slate-200,
+html.dark .border-slate-200\/60,
+html.dark .border-slate-200\/80,
+html.dark .border-slate-200\/90,
+html.dark .border-slate-300,
+html.dark .border-\[\#e2dcf7\] {
+  border-color: var(--border-color);
+}
+
+html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+  border-color: var(--border-subtle);
+}
+
+/* FAQ Accordion Smooth Transition */
+.accordion-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.accordion-content.expanded {
+  max-height: 420px;
+}
+
+/* Infinite Right-to-Left Partner Logo Marquee */
+@keyframes marqueeRtl {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeRtl 30s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track,
+.marquee-wrapper:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Efek Kilau Halus & Transisi Glassmorphism pada Tab */
+#tutorial .tut-pill-btn {
+  position: relative;
+  transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+#tutorial .tut-pill-btn[aria-selected="true"] {
+  background: rgba(255, 255, 255, 0.92);
+  color: #14152b;
+  box-shadow:
+    0 4px 14px -2px rgba(20, 21, 43, 0.08),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+}
+.dark #tutorial .tut-pill-btn[aria-selected="true"] {
+  background: rgba(40, 45, 84, 0.85);
+  color: #ffffff;
+  box-shadow:
+    0 4px 16px -2px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+}
+
+/* Reveal on Scroll Animation */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track {
+    animation: none;
+  }
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #9c8ff0;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #6d5ae6;
+}
+
+/* RTL Support for Arabic (ar) */
+[dir="rtl"] .text-left {
+  text-align: right;
+}
+
+@media (min-width: 1024px) {
+  [dir="rtl"] .lg\:text-left {
+    text-align: right;
+  }
+}
+
+[dir="rtl"] .ri-arrow-right-line,
+[dir="rtl"] .ri-arrow-left-s-line,
+[dir="rtl"] .ri-arrow-right-s-line {
+  display: inline-block;
+  transform: scaleX(-1);
+}
+
+[dir="rtl"] #screen-url-text,
+[dir="rtl"] .tabular-nums {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+[dir="rtl"] #tutorial .aspect-video {
+  direction: ltr;
+}
+
+[dir="rtl"] #lang-dropdown-menu {
+  right: auto;
+  left: 0;
+}
